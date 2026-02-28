@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opinotify"
+version = "0.1.0"
+description = "Opinion market ingestion and alerting backend"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "websockets>=12.0"
+]
+
+[project.scripts]
+opinotify-run = "opinotify.main:main"
+opinotify-cli = "opinotify.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
